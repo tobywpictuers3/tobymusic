@@ -96,6 +96,12 @@ const FixedScheduleTab = () => {
     });
   }, []);
 
+  useEffect(() => {
+    const onCanonicalData = () => loadData();
+    window.addEventListener('toby:canonical-sync-applied', onCanonicalData);
+    return () => window.removeEventListener('toby:canonical-sync-applied', onCanonicalData);
+  }, []);
+
   const loadData = () => {
     setStudents(getStudentsForCurrentYearLists());
     setTemplates([...getScheduleTemplates()].sort((a, b) => 
@@ -155,6 +161,17 @@ const FixedScheduleTab = () => {
         effectiveDate,
         schedule: cloneSchedule(scheduleData),
       };
+      // A draft may remain open across a remote sync. Do not overwrite a concurrently
+      // changed/deleted template, or discard the draft on this conflict.
+      if (editingTemplate) {
+        const latest = getScheduleTemplates().find(t => t.id === editingTemplate.id);
+        if (!latest || latest.name !== editingTemplate.name ||
+            latest.effectiveDate !== editingTemplate.effectiveDate ||
+            scheduleFingerprint(latest.schedule) !== scheduleFingerprint(editingTemplate.schedule)) {
+          toast({ title: 'המערכת השתנתה במכשיר אחר', description: 'הטיוטה נשארה פתוחה. יש לבדוק את העדכון לפני שמירה מחדש.', variant: 'destructive' });
+          return;
+        }
+      }
       const updated = editingTemplate
         ? updateScheduleTemplate(editingTemplate.id, fields)
         : addScheduleTemplate({ ...fields, isActive: getScheduleTemplates().length === 0 });

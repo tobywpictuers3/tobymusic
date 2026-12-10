@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RotateCcw, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,14 +10,6 @@ import DevAdminDashboard from './DevAdminDashboard';
 
 export const NormalAdminRoute = () => {
   const [ready, setReady] = useState(false);
-  const [syncGeneration, setSyncGeneration] = useState(0);
-
-  useEffect(() => {
-    const handleCanonicalDataApplied = () => setSyncGeneration((value) => value + 1);
-    window.addEventListener('toby:canonical-sync-applied', handleCanonicalDataApplied);
-    return () => window.removeEventListener('toby:canonical-sync-applied', handleCanonicalDataApplied);
-  }, []);
-
   useLayoutEffect(() => {
     sessionStorage.removeItem('musicSystem_devMode');
     setDevMode(false);
@@ -29,7 +21,8 @@ export const NormalAdminRoute = () => {
 
   const isAdmin = getCurrentUser()?.type === 'admin';
 
-  const dashboard = <AdminDashboard key={syncGeneration} />;
+  // Canonical data events must not unmount the dashboard or its draft forms.
+  const dashboard = <AdminDashboard />;
 
   return (
     <div className="relative">

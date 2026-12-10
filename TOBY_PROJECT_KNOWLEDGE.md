@@ -542,3 +542,12 @@ The payment data model already contains all 12 academic months, September throug
 - `scripts/test-public-demo.mjs` executes demo script in an isolated mocked DOM, verifies 10 fixtures, key interactions/reset and lack of backend APIs. It is now part of the repository's `prebuild` command.
 - The public site `tobywpictuers3/tobymusic-club-repo` links to `https://students.tobymusic.club/demo/index.html` from its /platform and /students system sections, not from the home page.
 - Both student endpoints `https://students.tobymusic.club` (Cloudflare) and `https://tobymusic.lovable.app` (Lovable) refer to the platform. Lovable code parity, Lovable's published version and the Cloudflare asset each require independent verification.
+
+
+## 2026-12-10 — Preserve admin editing during canonical sync
+
+- Root cause: NormalAdminRoute keyed AdminDashboard by a generation incremented on each canonical data event; this reset the active tab and destroyed unsaved forms. The prebuild sync patch also reintroduced that remount.
+- Canonical sync now keeps AdminDashboard mounted. PaymentManagement, FixedScheduleTab and LessonJournal refresh saved collections in place without resetting drafts, dates, selected tabs or filters. The existing Dropbox writer, dirty-key journal and verification are unchanged.
+- Other views can be refreshed explicitly via the updates-available button, which warns about unsaved forms; switching tabs also mounts the newly selected view normally. Explicit refresh keeps the top-level selected tab but resets its view-local state. No automatic dashboard remount is allowed by prebuild.
+- Payment array writes use the current storage collections rather than stale rendered lists. Schedule edits detect a concurrent change to the same template and retain the draft rather than overwriting it. No production data migration.
+- Required regression: leave an income form, lesson edit and fixed timetable edit open across multiple canonical events; confirm text, active tab and dialog remain, save and verify canonical readback. CI and live asset verification required before production completion; authenticated browser test remains separate.

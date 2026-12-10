@@ -160,27 +160,15 @@ if (!backup.includes('hybridSync.pullCanonicalLatest()')) {
 }
 fs.writeFileSync(backupPath, backup);
 
-// When a true remote delta is applied, remount admin data views so the second device visibly updates.
+// Canonical sync must never remount the admin dashboard: open forms are local
+// drafts, not persisted data. Core views subscribe to canonical events in place.
 const routePath = 'src/pages/AdminModeRoutes.tsx';
-let routes = fs.readFileSync(routePath, 'utf8');
-routes = routes.replace(
-  "import { useLayoutEffect, useState } from 'react';",
-  "import { useEffect, useLayoutEffect, useState } from 'react';",
-);
-if (!routes.includes('const [syncGeneration, setSyncGeneration]')) {
-  routes = routes.replace(
-    '  const [ready, setReady] = useState(false);',
-    `  const [ready, setReady] = useState(false);\n  const [syncGeneration, setSyncGeneration] = useState(0);\n\n  useEffect(() => {\n    const handleCanonicalDataApplied = () => setSyncGeneration((value) => value + 1);\n    window.addEventListener('toby:canonical-sync-applied', handleCanonicalDataApplied);\n    return () => window.removeEventListener('toby:canonical-sync-applied', handleCanonicalDataApplied);\n  }, []);`,
-  );
+const routes = fs.readFileSync(routePath, 'utf8');
+if (routes.includes('AdminDashboard key={syncGeneration}') ||
+    routes.includes('setSyncGeneration') ||
+    !routes.includes('const dashboard = <AdminDashboard />;')) {
+  throw new Error('admin canonical sync must preserve the mounted dashboard');
 }
-routes = routes.replace(
-  '  const dashboard = <AdminDashboard />;',
-  '  const dashboard = <AdminDashboard key={syncGeneration} />;',
-);
-if (!routes.includes('AdminDashboard key={syncGeneration}')) {
-  throw new Error('admin canonical refresh patch failed');
-}
-fs.writeFileSync(routePath, routes);
 
 // Green status now explicitly means a canonical read-back / canonical reconciliation succeeded.
 const badgePath = 'src/components/ui/SyncStatusBadge.tsx';
