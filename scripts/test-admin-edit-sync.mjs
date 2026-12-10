@@ -25,3 +25,11 @@ test('core views update collections without remounting forms', () => {
   const schedule = read('src/components/admin/FixedScheduleTab.tsx');
   assert.match(schedule, /scheduleFingerprint\(latest.schedule\) !== scheduleFingerprint\(editingTemplate.schedule\)/);
 });
+
+test('payment method prebuild patch retains one academic-year helper and uses live collections', () => {
+  const payments = read('src/components/admin/PaymentManagement.tsx');
+  assert.equal((payments.match(/const getCurrentAcademicBaseYear =/g) || []).length, 1);
+  assert.match(payments, /const updatedPayments = getPayments\(\)\.map/);
+  const patch = read('scripts/patch-payment-method-ui.mjs');
+  assert.match(patch, /source\.includes\('  const getCurrentAcademicBaseYear/);
+});

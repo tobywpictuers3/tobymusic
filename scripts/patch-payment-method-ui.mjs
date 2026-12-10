@@ -101,7 +101,7 @@ function replaceBetween(content, startMarker, endMarker, replacement, label) {
     "      return getMonthKey(month.key, year);",
     "    }));",
     "",
-    "    const updatedPayments = payments.map(payment => {",
+    "    const updatedPayments = getPayments().map(payment => {",
     "      if (payment.studentId !== studentId || !yearMonthKeys.has(payment.month)) return payment;",
     "      return { ...payment, paymentMethod: newMethod, lastModified: now };",
     "    });",
@@ -131,7 +131,9 @@ function replaceBetween(content, startMarker, endMarker, replacement, label) {
 
   source = replaceBetween(
     source,
-    "  const handlePaymentMethodChange = (studentId: string, newMethod: 'bank' | 'check' | 'cash' | 'inactive') => {",
+    source.includes('  const getCurrentAcademicBaseYear = () => {')
+      ? '  const getCurrentAcademicBaseYear = () => {'
+      : "  const handlePaymentMethodChange = (studentId: string, newMethod: 'bank' | 'check' | 'cash' | 'inactive') => {",
     '  const handleCellClick =',
     safeHandler,
     'safe payment method handler',
