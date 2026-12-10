@@ -75,6 +75,13 @@ function DateToggle() {
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const isStorybook = typeof window !== 'undefined' && window.location?.port === '6006';
+  const [viewRevision, setViewRevision] = useState(0);
+  const [remoteRefreshPending, setRemoteRefreshPending] = useState(false);
+  useEffect(() => {
+    const onCanonicalData = () => setRemoteRefreshPending(true);
+    window.addEventListener('toby:canonical-sync-applied', onCanonicalData);
+    return () => window.removeEventListener('toby:canonical-sync-applied', onCanonicalData);
+  }, []);
   const [activeTab, setActiveTab] = useState(() => typeof window !== 'undefined' && window.location.hash === '#music-play' ? 'music-play' : 'journal');
 
   const [user, setUser] = useState<any>(() => {
@@ -203,6 +210,13 @@ const AdminDashboard = () => {
                   <ThemeToggle />
                   <UnreadMessagesBadge userId="admin" />
                   <SyncStatusBadge />
+                  {remoteRefreshPending && (
+                    <Button type="button" variant="outline" size="sm" onClick={() => {
+                      if (!window.confirm('רענון התצוגה יסגור טפסי עריכה פתוחים. האם סיימת לשמור את השינויים?')) return;
+                      setViewRevision(value => value + 1);
+                      setRemoteRefreshPending(false);
+                    }}>עדכונים זמינים · רענון תצוגה</Button>
+                  )}
 
                   <div className="relative">
                     <SaveButton />
@@ -230,8 +244,8 @@ const AdminDashboard = () => {
         </div>
 
         <div className="max-h-screen overflow-y-auto">
-          <div id="main-content" className="container mx-auto p-4 space-y-6 pt-2">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <div key={viewRevision} id="main-content" className="container mx-auto p-4 space-y-6 pt-2">
+            <Tabs value={activeTab} onValueChange={value => { setActiveTab(value); setRemoteRefreshPending(false); }} className="space-y-6">
               <TabsList
                 dir="ltr"
                 className="w-full h-auto card-gradient card-shadow rounded-xl justify-start overflow-x-auto overflow-y-hidden p-1 gap-1 scrollbar-thin"

@@ -107,8 +107,17 @@ const academicYearOptions = Array.from({ length: 11 }, (_, i) => selectedYear - 
   useEffect(() => {
     loadData();
     const handleStudentActiveStatusChanged = () => loadData();
+    const onCanonicalData = () => {
+      // Refresh saved collections, not the editing cell, open dialog, filters or input draft.
+      loadData();
+      setTithePaid(getTithePaid());
+    };
     window.addEventListener('student-active-status-changed', handleStudentActiveStatusChanged);
-    return () => window.removeEventListener('student-active-status-changed', handleStudentActiveStatusChanged);
+    window.addEventListener('toby:canonical-sync-applied', onCanonicalData);
+    return () => {
+      window.removeEventListener('student-active-status-changed', handleStudentActiveStatusChanged);
+      window.removeEventListener('toby:canonical-sync-applied', onCanonicalData);
+    };
   }, []);
 
   // סרגל גלילה עליון חדש ופשוט: סנכרון 1:1 בין המסילה העליונה לבין הטבלה
@@ -228,7 +237,7 @@ const academicYearOptions = Array.from({ length: 11 }, (_, i) => selectedYear - 
       return getMonthKey(month.key, year);
     }));
 
-    const updatedPayments = payments.map(payment => {
+    const updatedPayments = getPayments().map(payment => {
       if (payment.studentId !== studentId || !yearMonthKeys.has(payment.month)) return payment;
       return { ...payment, paymentMethod: newMethod, lastModified: now };
     });
@@ -262,7 +271,7 @@ const academicYearOptions = Array.from({ length: 11 }, (_, i) => selectedYear - 
     
     // לחיצה על "ממתין" - מזין ישירות את הסכום החודשי
     if (currentStatus === 'pending') {
-      const updatedPayments = [...payments];
+      const updatedPayments = [...getPayments()];
       const paymentIndex = updatedPayments.findIndex(
         p => p.studentId === studentId && p.month === monthKey
       );
@@ -308,7 +317,7 @@ const academicYearOptions = Array.from({ length: 11 }, (_, i) => selectedYear - 
     const student = students.find(s => s.id === editingCell.studentId);
     if (!student) return;
     
-    const updatedPayments = [...payments];
+    const updatedPayments = [...getPayments()];
     const paymentIndex = updatedPayments.findIndex(
       p => p.studentId === editingCell.studentId && p.month === editingCell.month
     );
@@ -646,7 +655,7 @@ const handleAddOneTimePayment = () => {
     paidDate: new Date().toISOString()
   };
 
-  const updatedPayments = [...oneTimePayments, payment];
+  const updatedPayments = [...getOneTimePayments(), payment];
   saveOneTimePayments(updatedPayments);
   setOneTimePayments(updatedPayments);
   setShowOneTimeDialog(false);

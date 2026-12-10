@@ -61,6 +61,9 @@ const LessonJournal = () => {
 
   useEffect(() => {
     loadData();
+    const onCanonicalData = () => loadData();
+    window.addEventListener('toby:canonical-sync-applied', onCanonicalData);
+    return () => window.removeEventListener('toby:canonical-sync-applied', onCanonicalData);
   }, []);
 
   const loadData = () => {
