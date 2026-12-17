@@ -1,4 +1,13 @@
-/* Toby Music Design System — aligned with the-music site */
+/* Toby Music Design System: the same palette and fonts as tobymusic.club (17.12.2026) */
+/* 17.12.2026: the fonts of tobymusic.club, self-hosted. Assistant for all text; TOBY Ktav (Toby's cursive hand)
+   only for short large phrases; TOBY Defus (her print hand). */
+@font-face { font-family: "Assistant Variable"; src: url("/fonts/assistant-hebrew-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Assistant Variable"; src: url("/fonts/assistant-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "TOBY Ktav"; src: url("/fonts/TOBYKtav-Regular.woff2?v=1217k") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TOBY Ktav"; src: url("/fonts/TOBYKtav-Bold.woff2?v=1217k") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "TOBY Defus"; src: url("/fonts/TOBYDefus-Regular.woff2?v=1122a") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TOBY Defus"; src: url("/fonts/TOBYDefus-Bold.woff2?v=1122a") format("woff2"); font-weight: 700; font-display: swap; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,26 +15,26 @@
 @layer base {
   :root {
     /* TOBY music Brand Palette v2.0 — synced with the-music site */
-    --background: 40 33% 95%;        /* #F5F1EA cream */
-    --foreground: 240 7% 7%;         /* #0F0F12 */
+    --background: 39 51% 91%;        /* #F4ECDD cream (site --cream) */
+    --foreground: 22 22% 10%;         /* #1F1814 ink */
 
-    --card: 35 30% 90%;
-    --card-foreground: 240 7% 7%;
+    --card: 42 68% 95%;
+    --card-foreground: 22 22% 10%;
 
-    --popover: 35 30% 90%;
-    --popover-foreground: 240 7% 7%;
+    --popover: 42 68% 95%;
+    --popover-foreground: 22 22% 10%;
 
-    --primary: 41 47% 57%;           /* #C9A961 matte gold */
-    --primary-foreground: 240 7% 7%;
+    --primary: 41 51% 48%;           /* #B8913C site gold */
+    --primary-foreground: 22 22% 10%;
 
-    --secondary: 40 25% 82%;
-    --secondary-foreground: 240 7% 12%;
+    --secondary: 40 42% 86%;
+    --secondary-foreground: 22 22% 10%;
 
-    --muted: 38 20% 86%;
-    --muted-foreground: 20 10% 48%;
+    --muted: 40 42% 86%;
+    --muted-foreground: 27 14% 30%;
 
-    --accent: 350 55% 27%;           /* #6B1F2A burgundy */
-    --accent-foreground: 40 33% 95%;
+    --accent: 351 57% 29%;           /* #74202C site burgundy */
+    --accent-foreground: 38 100% 95%;
 
     --destructive: 349 62% 36%;      /* #8B2A37 */
     --destructive-foreground: 0 0% 100%;
@@ -36,30 +45,30 @@
     --warning: 38 92% 50%;
     --warning-foreground: 20 28% 12%;
 
-    --border: 350 42% 40%;
-    --input: 38 20% 82%;
-    --ring: 41 47% 57%;
+    --border: 37 18% 78%;
+    --input: 37 18% 78%;
+    --ring: 41 51% 48%;
 
-    --radius: 0.9rem;
+    --radius: 0.4rem;
 
-    --gold-main: 41 47% 57%;         /* #C9A961 */
+    --gold-main: 41 51% 48%;
     --gold-dark: 41 40% 42%;
     --gold-light: 47 91% 81%;        /* #FFE5A0 */
     --wine-main: 349 62% 36%;        /* #8B2A37 */
     --wine-light: 349 55% 42%;
-    --wine-deep: 350 55% 27%;
+    --wine-deep: 351 57% 29%;
     --fire-bright: 41 47% 57%;
     --fire-core: 349 62% 36%;
     --fire-deep: 350 55% 27%;
 
-    --sidebar-background: 40 33% 95%;
-    --sidebar-foreground: 240 7% 7%;
-    --sidebar-primary: 41 47% 57%;
-    --sidebar-primary-foreground: 240 7% 7%;
-    --sidebar-accent: 40 25% 82%;
-    --sidebar-accent-foreground: 240 7% 12%;
-    --sidebar-border: 38 20% 82%;
-    --sidebar-ring: 41 47% 57%;
+    --sidebar-background: 39 51% 91%;
+    --sidebar-foreground: 22 22% 10%;
+    --sidebar-primary: 41 51% 48%;
+    --sidebar-primary-foreground: 22 22% 10%;
+    --sidebar-accent: 40 42% 86%;
+    --sidebar-accent-foreground: 22 22% 10%;
+    --sidebar-border: 37 18% 78%;
+    --sidebar-ring: 41 51% 48%;
 
     --shadow-soft: 0 14px 36px rgba(107, 31, 42, 0.08);
     --shadow-card: 0 14px 36px rgba(107, 31, 42, 0.08);
@@ -72,32 +81,34 @@
     --gradient-card: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card) / 0.95) 100%);
     --bounce-gentle: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-    --font-family: "Heebo", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --font-display: "Frank Ruhl Libre", "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    --font-family: "Assistant Variable", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-display: var(--font-family);
+    --font-hand: "TOBY Ktav", "Assistant Variable", sans-serif;
+    --font-print: "TOBY Defus", "Assistant Variable", sans-serif;
   }
 
   .dark,
   [data-theme="dark"] {
-    --background: 240 7% 7%;
-    --foreground: 40 33% 95%;
+    --background: 20 13% 5%;
+    --foreground: 39 45% 90%;
 
-    --card: 345 20% 9%;
-    --card-foreground: 40 33% 95%;
+    --card: 20 14% 8%;
+    --card-foreground: 39 45% 90%;
 
-    --popover: 345 20% 9%;
-    --popover-foreground: 40 33% 95%;
+    --popover: 20 14% 8%;
+    --popover-foreground: 39 45% 90%;
 
-    --primary: 41 47% 57%;
-    --primary-foreground: 240 7% 7%;
+    --primary: 41 60% 63%;
+    --primary-foreground: 30 40% 6%;
 
-    --secondary: 345 18% 12%;
-    --secondary-foreground: 40 33% 95%;
+    --secondary: 24 17% 11%;
+    --secondary-foreground: 39 45% 90%;
 
-    --muted: 345 15% 14%;
-    --muted-foreground: 38 18% 60%;
+    --muted: 24 17% 11%;
+    --muted-foreground: 38 24% 75%;
 
-    --accent: 350 55% 27%;
-    --accent-foreground: 40 33% 95%;
+    --accent: 351 57% 29%;
+    --accent-foreground: 39 45% 90%;
 
     --destructive: 349 62% 36%;
     --destructive-foreground: 0 0% 100%;
@@ -108,28 +119,28 @@
     --warning: 38 90% 60%;
     --warning-foreground: 20 28% 12%;
 
-    --border: 350 55% 27%;
-    --input: 345 18% 14%;
-    --ring: 41 47% 57%;
+    --border: 30 7% 20%;
+    --input: 24 17% 13%;
+    --ring: 41 60% 63%;
 
-    --gold-main: 41 47% 57%;
+    --gold-main: 41 60% 63%;
     --gold-dark: 41 40% 42%;
     --gold-light: 47 91% 81%;
     --wine-main: 349 62% 36%;
     --wine-light: 349 55% 42%;
-    --wine-deep: 350 55% 27%;
+    --wine-deep: 351 57% 29%;
     --fire-bright: 41 47% 57%;
     --fire-core: 349 62% 36%;
     --fire-deep: 350 55% 27%;
 
-    --sidebar-background: 240 7% 7%;
-    --sidebar-foreground: 40 33% 95%;
-    --sidebar-primary: 41 47% 57%;
-    --sidebar-primary-foreground: 240 7% 7%;
-    --sidebar-accent: 345 18% 12%;
-    --sidebar-accent-foreground: 40 33% 95%;
-    --sidebar-border: 350 55% 27%;
-    --sidebar-ring: 41 47% 57%;
+    --sidebar-background: 20 13% 5%;
+    --sidebar-foreground: 39 45% 90%;
+    --sidebar-primary: 41 60% 63%;
+    --sidebar-primary-foreground: 30 40% 6%;
+    --sidebar-accent: 24 17% 11%;
+    --sidebar-accent-foreground: 39 45% 90%;
+    --sidebar-border: 30 7% 20%;
+    --sidebar-ring: 41 60% 63%;
 
     --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.5);
     --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.5);
@@ -158,8 +169,10 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display) !important;
-    @apply tracking-tight;
+    font-weight: 700;
   }
+  .font-hand { font-family: var(--font-hand) !important; font-weight: 400; }
+  .font-print { font-family: var(--font-print) !important; }
 
   .font-sans, .font-body {
     font-family: var(--font-family) !important;
@@ -457,34 +470,47 @@ html {
   background: hsl(var(--background));
 }
 
-/* כפתור ראשי = גרדיאנט האש של האתר (עדין: רק כפתורים אמיתיים, לא תגיות) */
+/* כפתור ראשי = הכפתור של tobymusic.club (17.12.2026): ביום בורדו עם טקסט שמנת, בלילה זהב עם טקסט כהה */
 button.bg-primary,
 a.bg-primary,
 [role="button"].bg-primary {
-  background-image: linear-gradient(110deg, #8B2A37, #C9A961, #FFE5A0, #C9A961, #6B1F2A);
-  background-size: 200% 100%;
-  background-position: 100% 0;
-  color: #1A0F12 !important;
-  border: none;
-  border-radius: 999px;
+  background: #74202c;
+  color: #fff6e6 !important;
+  border: 1.5px solid #74202c;
+  border-radius: 5px;
   font-weight: 700;
-  transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 26px -12px #74202c;
+  transition: background-color 0.15s ease, transform 0.2s ease;
 }
 button.bg-primary:hover,
 a.bg-primary:hover,
 [role="button"].bg-primary:hover {
-  background-position: 0% 0;
+  background: #8f2b38;
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(201, 169, 97, 0.3);
+}
+.dark button.bg-primary,
+.dark a.bg-primary,
+.dark [role="button"].bg-primary,
+[data-theme="dark"] button.bg-primary,
+[data-theme="dark"] a.bg-primary,
+[data-theme="dark"] [role="button"].bg-primary {
+  background: #d9b668;
+  border-color: #d9b668;
+  color: #17120a !important;
+  box-shadow: 0 10px 26px -12px #d9b668;
+}
+.dark button.bg-primary:hover,
+[data-theme="dark"] button.bg-primary:hover {
+  background: #e8cb86;
 }
 
-/* טקסט-אש — כמו כותרות המחץ באתר */
+/* כותרות מודגשות: צבע הזהב של האתר, בלי גרדיאנט */
 .fire-text {
-  background: linear-gradient(110deg, #8B2A37 0%, #C9A961 35%, #FFE5A0 55%, #C9A961 75%, #6B1F2A 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: #7a5a14;
+}
+.dark .fire-text,
+[data-theme="dark"] .fire-text {
+  color: #d9b668;
 }
 
 /* בחירת טקסט וגלילה — חתימת האתר */

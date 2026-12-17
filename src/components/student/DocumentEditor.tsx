@@ -19,7 +19,7 @@ function drawTemplate(ctx: CanvasRenderingContext2D, w: number, h: number, templ
   const k=w/900, left=64*k, right=w-left;
   // Consistent TOBY ivory / warm gold printed stationery, drawn locally for offline reliability.
   ctx.fillStyle="#6B1F2A";
-  ctx.font=`${18*k}px Heebo, Arial, sans-serif`;
+  ctx.font=`${18*k}px "Assistant Variable", Assistant, Arial, sans-serif`;
   ctx.fillText("TOBY MUSIC",left,52*k);
   ctx.strokeStyle="#C9A961";ctx.lineWidth=1.4*k;
   ctx.beginPath();ctx.moveTo(left,67*k);ctx.lineTo(right,67*k);ctx.stroke();

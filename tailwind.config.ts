@@ -19,9 +19,12 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['"Heebo"', '"Assistant"', 'system-ui', '-apple-system', 'sans-serif'],
-				serif: ['"Frank Ruhl Libre"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-				display: ['"Frank Ruhl Libre"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+				/* 17.12.2026: the three fonts of tobymusic.club */
+				sans: ['"Assistant Variable"', '"Assistant"', 'system-ui', '-apple-system', 'sans-serif'],
+				serif: ['"Assistant Variable"', '"Assistant"', 'system-ui', 'sans-serif'],
+				display: ['"Assistant Variable"', '"Assistant"', 'system-ui', 'sans-serif'],
+				hand: ['"TOBY Ktav"', '"Assistant Variable"', 'sans-serif'],
+				print: ['"TOBY Defus"', '"Assistant Variable"', 'sans-serif'],
 			},
 			colors: {
 				/* ── מיפוי מותג: כל הסולמות הקשיחים מקבלים גוני TOBY (זהב/יין/קרם/מרווה) ── */
