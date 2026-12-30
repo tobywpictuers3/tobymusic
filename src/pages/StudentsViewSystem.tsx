@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar, ArrowRight, ArrowLeft } from 'lucide-react';
 import { getLessons, getStudents, getActiveScheduleTemplate } from '@/lib/storage';
 import { isStudentScheduledOnDate } from '@/lib/scheduleEligibility';
+import { isFixedSlotShownOnDate } from '@/lib/scheduleHistory';
 import { Lesson, Student } from '@/lib/types';
 import StudentsSwapRequestDialog from '@/components/students/StudentsSwapRequestDialog';
 import BackButton from '@/components/ui/back-button';
@@ -74,6 +75,7 @@ const StudentsViewSystem = () => {
         if (!student) return;
         
         if (!isStudentScheduledOnDate(student, dateStr)) return;
+        if (!isFixedSlotShownOnDate(activeTemplate, data, dateStr)) return;
         
         const existingLesson = lessons.find(
           l => l.date === dateStr && l.startTime === time && l.studentId === data.studentId

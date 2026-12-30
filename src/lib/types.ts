@@ -230,6 +230,7 @@ export interface WeeklyScheduleData {
       studentId: string;
       studentName?: string; // cached for display
       duration: 30; // always 30 minutes
+      since?: string; // YYYY-MM-DD this assignment was made; keeps earlier weeks unchanged
     };
   };
 }

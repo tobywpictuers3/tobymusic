@@ -11,6 +11,7 @@ import { ChevronRight, ChevronLeft, Check, Plus, Trash2, Undo2, Clock, Download,
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { getStudentsForCurrentYearLists, getLessons, addLesson, updateLesson, deleteLesson, getActiveScheduleTemplate, getPerformances, getHolidays, addHoliday, deleteHoliday, isHoliday } from '@/lib/storage';
 import { isStudentScheduledOnDate } from '@/lib/scheduleEligibility';
+import { isFixedSlotShownOnDate } from '@/lib/scheduleHistory';
 import { Student, Lesson, Performance } from '@/lib/types';
 import { toast } from '@/hooks/use-toast';
 import { useDateMode } from '@/contexts/DateModeContext';
@@ -140,6 +141,7 @@ const LessonJournal = () => {
         if (!student) return;
 
         if (!isStudentScheduledOnDate(student, dateStr)) return;
+        if (!isFixedSlotShownOnDate(activeTemplate, data, dateStr)) return;
 
         const existingLesson = lessons.find(
           l => l.date === dateStr && l.startTime === time && l.studentId === data.studentId

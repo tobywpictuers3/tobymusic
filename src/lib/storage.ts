@@ -4,6 +4,7 @@ import { mockStudents, mockLessons, mockPayments, mockPerLessonPayments, mockSwa
 import { logger } from './logger';
 import { isDevMode, setDevMode } from './devMode';
 import { calculateEarnedCopper, formatPriceCompact } from './storeCurrency';
+import { stampScheduleChanges } from './scheduleHistory';
 import { filterStudentsForCurrentSchoolYearLists, sortStudentsByLastNameInPlace, sortStudentsForStudentCards } from './studentSort';
 
 // In-Memory Storage - No localStorage for sensitive data
@@ -883,6 +884,9 @@ export const updateScheduleTemplate = (id: string, updatedFields: Partial<Schedu
   templates[templateIndex] = { 
     ...templates[templateIndex], 
     ...updatedFields,
+    ...(updatedFields.schedule
+      ? { schedule: stampScheduleChanges(templates[templateIndex].schedule, updatedFields.schedule) }
+      : {}),
     lastModified: new Date().toISOString()
   };
   if (isDevMode()) {
@@ -915,24 +919,25 @@ export const syncStudentWithTemplate = (studentId: string, dayOfWeek: number, ti
   if (!activeTemplate) return;
 
   const dayKey = dayOfWeek.toString();
+  const schedule = JSON.parse(JSON.stringify(activeTemplate.schedule || {}));
   
   if (add) {
     // Add student to this time slot
-    if (!activeTemplate.schedule[dayKey]) {
-      activeTemplate.schedule[dayKey] = {};
+    if (!schedule[dayKey]) {
+      schedule[dayKey] = {};
     }
-    activeTemplate.schedule[dayKey][timeSlot] = {
+    schedule[dayKey][timeSlot] = {
       studentId,
       duration: 30
     };
   } else {
     // Remove student from this time slot
-    if (activeTemplate.schedule[dayKey] && activeTemplate.schedule[dayKey][timeSlot]) {
-      delete activeTemplate.schedule[dayKey][timeSlot];
+    if (schedule[dayKey] && schedule[dayKey][timeSlot]) {
+      delete schedule[dayKey][timeSlot];
     }
   }
 
-  updateScheduleTemplate(activeTemplate.id, { schedule: activeTemplate.schedule });
+  updateScheduleTemplate(activeTemplate.id, { schedule });
 };
 
 // Integration Settings
