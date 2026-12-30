@@ -1,5 +1,6 @@
 import { Lesson, Student } from './types';
 import { getLessons, getStudents, getActiveScheduleTemplate } from './storage';
+import { isStudentScheduledOnDate } from './scheduleEligibility';
 
 /**
  * Calculate end time for a lesson based on start time and duration
@@ -54,31 +55,7 @@ export function getAllLessonsIncludingTemplates(weeks: number = 4): Lesson[] {
       const student = students.find(s => s.id === data.studentId);
       if (!student) return;
       
-      const lessonDate = new Date(dateStr);
-      const studentStartDate = new Date(student.startDate);
-      
-      // Skip if lesson is before student's start date
-      if (lessonDate < studentStartDate) {
-        return;
-      }
-      
-      // Calculate end date (end of school year or explicit end date)
-      const getEndOfSchoolYear = (startDate: string): Date => {
-        const start = new Date(startDate);
-        const year = start.getFullYear();
-        const month = start.getMonth();
-        const endYear = month >= 8 ? year + 1 : year;
-        return new Date(`${endYear}-08-31`);
-      };
-      
-      const effectiveEndDate = student.endDate 
-        ? new Date(student.endDate)
-        : getEndOfSchoolYear(student.startDate);
-      
-      // Skip if lesson is after student's end date
-      if (lessonDate > effectiveEndDate) {
-        return;
-      }
+      if (!isStudentScheduledOnDate(student, dateStr)) return;
       
       // Check if there's an existing actual lesson at this time
       const existingLesson = actualLessons.find(

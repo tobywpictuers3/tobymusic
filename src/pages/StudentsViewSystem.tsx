@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Calendar, ArrowRight, ArrowLeft } from 'lucide-react';
 import { getLessons, getStudents, getActiveScheduleTemplate } from '@/lib/storage';
+import { isStudentScheduledOnDate } from '@/lib/scheduleEligibility';
 import { Lesson, Student } from '@/lib/types';
 import StudentsSwapRequestDialog from '@/components/students/StudentsSwapRequestDialog';
 import BackButton from '@/components/ui/back-button';
@@ -72,35 +73,7 @@ const StudentsViewSystem = () => {
         const student = students.find(s => s.id === data.studentId);
         if (!student) return;
         
-        // Check if lesson date is within student's active period
-        const lessonDate = new Date(dateStr);
-        const studentStartDate = new Date(student.startDate);
-        
-        // Don't show lessons before student's start date
-        if (lessonDate < studentStartDate) {
-          return;
-        }
-        
-        // Calculate end date: use student's endDate or end of school year
-        const getEndOfSchoolYear = (startDate: string): Date => {
-          const start = new Date(startDate);
-          const year = start.getFullYear();
-          const month = start.getMonth(); // 0-11
-          
-          // If start is September or later (month >= 8), end is August 31 of next year
-          // Otherwise, end is August 31 of same year
-          const endYear = month >= 8 ? year + 1 : year;
-          return new Date(`${endYear}-08-31`);
-        };
-        
-        const effectiveEndDate = student.endDate 
-          ? new Date(student.endDate)
-          : getEndOfSchoolYear(student.startDate);
-        
-        // Don't show lessons after the effective end date
-        if (lessonDate > effectiveEndDate) {
-          return;
-        }
+        if (!isStudentScheduledOnDate(student, dateStr)) return;
         
         const existingLesson = lessons.find(
           l => l.date === dateStr && l.startTime === time && l.studentId === data.studentId

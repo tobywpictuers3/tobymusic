@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { ChevronRight, ChevronLeft, Check, Plus, Trash2, Undo2, Clock, Download, AlertTriangle } from 'lucide-react';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { getStudentsForCurrentYearLists, getLessons, addLesson, updateLesson, deleteLesson, getActiveScheduleTemplate, getPerformances, getHolidays, addHoliday, deleteHoliday, isHoliday } from '@/lib/storage';
+import { isStudentScheduledOnDate } from '@/lib/scheduleEligibility';
 import { Student, Lesson, Performance } from '@/lib/types';
 import { toast } from '@/hooks/use-toast';
 import { useDateMode } from '@/contexts/DateModeContext';
@@ -138,22 +139,7 @@ const LessonJournal = () => {
         const student = students.find(s => s.id === data.studentId);
         if (!student) return;
 
-        const lessonDate = new Date(dateStr);
-        const studentStartDate = new Date(student.startDate);
-        if (lessonDate < studentStartDate) return;
-
-        const getEndOfSchoolYear = (startDate: string): Date => {
-          const start = new Date(startDate);
-          const year = start.getFullYear();
-          const month = start.getMonth();
-          const endYear = month >= 8 ? year + 1 : year;
-          return new Date(`${endYear}-08-31`);
-        };
-
-        const effectiveEndDate = student.endDate
-          ? new Date(student.endDate)
-          : getEndOfSchoolYear(student.startDate);
-        if (lessonDate > effectiveEndDate) return;
+        if (!isStudentScheduledOnDate(student, dateStr)) return;
 
         const existingLesson = lessons.find(
           l => l.date === dateStr && l.startTime === time && l.studentId === data.studentId
